@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.4
+
+### Patch Changes
+
+- 3b7f4b0: Depend on `@ankhorage/contracts@^31.1.0` instead of the exact `26.0.0` pin. `StoragePort`, the capability catalog and the public exports are unchanged.
+
 ## 0.2.3
 
 ### Patch Changes
