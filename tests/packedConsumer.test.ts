@@ -41,13 +41,11 @@ test('packed fresh consumer imports every public entrypoint', async () => {
       dependencies: Record<string, string>;
       version: string;
     };
-    const contractsManifestPath = createRequire(capabilityManifestPath).resolve(
-      '@ankhorage/contracts/package.json',
-    );
-    const contractsManifest = require(contractsManifestPath) as { version: string };
+    const contractsManifest = requireFromStorage('@ankhorage/contracts/package.json') as {
+      version: string;
+    };
     expect(capabilityManifest.version).toBe('0.2.2');
-    expect(capabilityManifest.dependencies['@ankhorage/contracts']).toBe('^26.0.0');
-    expect(contractsManifest.version).toBe('26.0.0');
+    expect(Bun.semver.satisfies(contractsManifest.version, '^31.1.0')).toBe(true);
     await writeFile(
       join(consumerDirectory, 'consumer.ts'),
       `import type { StoragePort } from '@ankhorage/storage';
@@ -56,7 +54,7 @@ import packageManifest from '@ankhorage/storage/package.json' with { type: 'json
 
 type ConsumerStoragePort = StoragePort;
 const IDs = ['storage.upload', 'storage.remove', 'storage.list', 'storage.resolve'];
-if (packageManifest.name !== '@ankhorage/storage' || packageManifest.dependencies['@ankhorage/contracts'] !== '26.0.0') throw new Error('Contracts 26 package boundary failed');
+if (packageManifest.name !== '@ankhorage/storage' || !packageManifest.dependencies['@ankhorage/contracts'].startsWith('^31.')) throw new Error('Contracts 31 package boundary failed');
 if (CAPABILITIES.length !== IDs.length || !CAPABILITIES.every((capability, index) => capability.id === IDs[index] && capability.owner === '@ankhorage/storage')) throw new Error('canonical storage descriptors failed');
 void (undefined as ConsumerStoragePort | undefined);
 `,
