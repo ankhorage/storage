@@ -44,7 +44,7 @@ test('packed fresh consumer imports every public entrypoint', async () => {
     const contractsManifest = requireFromStorage('@ankhorage/contracts/package.json') as {
       version: string;
     };
-    expect(capabilityManifest.version).toBe('0.2.2');
+    expect(capabilityManifest.version).toBe('0.2.4');
     expect(Bun.semver.satisfies(contractsManifest.version, '^31.1.0')).toBe(true);
     await writeFile(
       join(consumerDirectory, 'consumer.ts'),
