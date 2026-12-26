@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.5
+
+### Patch Changes
+
+- 9138049: Update `@ankhorage/capability` to `0.2.4`, removing the Contracts 26 dependency from the production install.
+
 ## 0.2.4
 
 ### Patch Changes
