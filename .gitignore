@@ -2,3 +2,5 @@ dist/
 node_modules/
 paradox/
 tsconfig.tsbuildinfo
+.eslintcache
+node_modules/.cache/prettier/.prettier-cache
